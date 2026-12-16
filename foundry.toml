@@ -36,6 +36,10 @@ fs_permissions = [
 ]
 
 remappings = [
+    # forge 1.10 scopes a dependency's own remappings to that dependency, so root
+    # imports of @openzeppelin/ no longer resolve via auto-remapping (CI broke on
+    # 2026-12-16 when unpinned "stable" moved to 1.10.1). Explicit root remapping:
+    "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
     "@chainlink/contracts/=lib/chainlink-brownie-contracts/contracts/",
     # hookmate ships a node_modules-relative forge-std remapping that doesn't
     # exist in a submodule checkout — pin forge-std to v4-core's vendored copy.
