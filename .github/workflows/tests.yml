@@ -65,7 +65,7 @@ jobs:
 
       - uses: foundry-rs/foundry-toolchain@v1
         with:
-          version: stable
+          version: v1.10.1  # pinned: unpinned "stable" drifted to 1.10.1 on 2026-12-16 and broke remappings; bump deliberately, never by drift
 
       - name: forge version
         run: forge --version
@@ -157,7 +157,7 @@ jobs:
           submodules: recursive
       - uses: foundry-rs/foundry-toolchain@v1
         with:
-          version: stable
+          version: v1.10.1  # pinned: unpinned "stable" drifted to 1.10.1 on 2026-12-16 and broke remappings; bump deliberately, never by drift
       - name: test (fork)
         env:
           BASE_RPC_URL: ${{ secrets.BASE_RPC_URL }}
